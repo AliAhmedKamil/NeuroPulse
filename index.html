@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroPulse - Smart Plank App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="navigation">
+            <div class="nav-logo">🧠 NeuroPulse</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="home">Home</button>
+                <button class="nav-btn" data-page="profile">Profile</button>
+                <button class="nav-btn" data-page="quotes">Quotes</button>
+                <button class="nav-btn" data-page="stats">Stats</button>
+            </div>
+        </nav>
+
+        <div id="home" class="page active">
+            <div class="timer-container">
+                <div class="current-theme" id="currentTheme">
+                    <div class="theme-label">Group #<span id="groupNumber">1</span></div>
+                </div>
+                <div class="timer-display">
+                    <div class="main-timer" id="mainTimer">00:00</div>
+                    <div class="timer-label">Time Remaining</div>
+                </div>
+                <div class="session-timer">
+                    <div class="session-time" id="sessionTime">00:00:00</div>
+                    <div class="session-label">Total Session Time</div>
+                </div>
+                <div class="timer-controls">
+                    <button class="control-btn start-btn" id="startBtn">Start Plank</button>
+                    <button class="control-btn pause-btn" id="pauseBtn" style="display: none;">Pause</button>
+                    <button class="control-btn stop-btn" id="stopBtn" style="display: none;">Stop</button>
+                    <button class="control-btn reset-btn" id="resetBtn">Reset</button>
+                </div>
+                <div class="info-box">
+                    <p>💡 Each new group gets a fresh theme and color — short intervals keep your brain engaged!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile" class="page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-image-container">
+                        <img id="profileImage" src="https://via.placeholder.com/150/6366f1/ffffff?text=🧠" alt="Profile">
+                            <label for="imageUpload" class="upload-btn">Change Image</label>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    </div>
+                    <h1 id="profileName">Your Name</h1>
+                    <p id="profileBio">Add a bio here</p>
+                </div>
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="nameInput" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea id="bioInput" placeholder="Write a short bio..." rows="3"></textarea>
+                    </div>
+                    <button class="save-btn" id="saveProfile">Save Profile</button>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSessions">0</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalPlankTime">0</div>
+                        <div class="stat-label">Total Time (min)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalGroups">0</div>
+                        <div class="stat-label">Total Groups</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quotes" class="page">
+            <div class="quotes-container">
+                <h2>💭 My Quotes</h2>
+                <div class="quote-input">
+                    <textarea id="quoteInput" placeholder="Write an inspiring quote..." rows="3"></textarea>
+                    <button class="add-quote-btn" id="addQuote">Add Quote</button>
+                </div>
+                <div class="quotes-list" id="quotesList"></div>
+            </div>
+        </div>
+
+        <div id="stats" class="page">
+            <div class="stats-container">
+                <h2>📊 Plank Statistics</h2>
+                <div class="stats-overview">
+                    <div class="overview-card">
+                        <div class="overview-value" id="statTotalTime">0</div>
+                        <div class="overview-label">Total Time (min)</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-value" id="statTotalGroups">0</div>
+                        <div class="overview-label">Total Groups</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-value" id="statTotalSessions">0</div>
+                        <div class="overview-label">Total Sessions</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-value" id="statAverageTime">0</div>
+                        <div class="overview-label">Avg Time/Session</div>
+                    </div>
+                </div>
+                <div class="history-section">
+                    <h3>📜 Session History</h3>
+                    <div class="history-list" id="historyList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made by <strong>Ali Ahmed Kamil</strong> 🧠✨</p>
+        <p class="footer-tagline">NeuroPulse - Changing the plank experience forever</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
